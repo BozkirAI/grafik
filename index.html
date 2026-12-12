@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="./brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./brand/icon-192.png" />
+    <link rel="apple-touch-icon" href="./brand/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      try {
+        var preset = localStorage.getItem("bozkiredu-theme-preset");
+        var legacy = localStorage.getItem("color-scheme");
+        var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var chosen =
+          preset ||
+          (legacy === "dark"
+            ? "bw-dark"
+            : legacy === "light"
+              ? "bw-light"
+              : osDark
+                ? "bw-dark"
+                : "bw-light");
+        var darkPresets = {
+          "bw-dark": "#000000",
+          midnight: "#0b0f17",
+          terminal: "#070c09",
+          nordic: "#111821",
+          forest: "#111a14",
+          amber: "#14100c"
+        };
+        var lightPresets = {
+          "bw-light": "#ffffff",
+          paper: "#f7f4ec",
+          latte: "#f5eee6",
+          slate: "#f2f5f8"
+        };
+        var validPreset =
+          darkPresets[chosen] || lightPresets[chosen]
+            ? chosen
+            : osDark
+              ? "bw-dark"
+              : "bw-light";
+        var isDark = Boolean(darkPresets[validPreset]);
+        var mode = isDark ? "dark" : "light";
+        var tcColor = darkPresets[validPreset] || lightPresets[validPreset] || "#ffffff";
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.dataset.preset = validPreset;
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.setAttribute("content", mode);
+        var tc = document.createElement("meta");
+        tc.name = "theme-color";
+        tc.id = "theme-color-override";
+        tc.content = tcColor;
+        document.head.appendChild(tc);
+      } catch (e) {}
+    </script>
+    <style>
+      #boot-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        background-color: #ffffff;
+        color: #000000;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), visibility 220ms ease;
+      }
+      html[data-theme="dark"] #boot-curtain {
+        background-color: #000000;
+        color: #ffffff;
+      }
+      html[data-preset="paper"] #boot-curtain { background-color: #f7f4ec; color: #171411; }
+      html[data-preset="midnight"] #boot-curtain { background-color: #0b0f17; color: #f1f5fb; }
+      html[data-preset="terminal"] #boot-curtain { background-color: #070c09; color: #e6faee; }
+      html[data-preset="nordic"] #boot-curtain { background-color: #111821; color: #eef4fa; }
+      html[data-preset="forest"] #boot-curtain { background-color: #111a14; color: #edf5ee; }
+      html[data-preset="latte"] #boot-curtain { background-color: #f5eee6; color: #291e16; }
+      html[data-preset="slate"] #boot-curtain { background-color: #f2f5f8; color: #131c26; }
+      html[data-preset="amber"] #boot-curtain { background-color: #14100c; color: #faf0e1; }
+      #boot-curtain.boot-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-curtain { transition: none; }
+      }
+      .boot-brand {
+        font-size: 1.5rem;
+        letter-spacing: -0.03em;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4rem;
+      }
+      .boot-light { font-weight: 300; }
+      .boot-emph { font-weight: 800; font-style: italic; }
+      .boot-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.12rem 0.45rem;
+        border: 1px solid currentColor;
+        border-radius: 6px;
+        opacity: 0.85;
+      }
+      .boot-bar {
+        width: 96px;
+        height: 2px;
+        background: currentColor;
+        opacity: 0.35;
+        border-radius: 2px;
+        animation: boot-pulse 1.1s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 0.85; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-bar { animation: none; opacity: 0.6; }
+      }
+    </style>
+
+    <title>BozkırEdu Grafik — Çevrimdışı Türkçe Bilimsel Grafik Çizici ve Denklem Stüdyosu</title>
+    <meta
+      name="description"
+      content="Ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA Türkçe bilimsel grafik çizici. Çoklu fonksiyon, türev, kök ve kesişim bulma, ikinci derece denklem, 2x2/3x3 matris çözücü ve SI birim dönüştürücü."
+    />
+    <meta
+      name="keywords"
+      content="grafik çizici, fonksiyon grafiği çizme, bilimsel hesap makinesi, türev grafiği, kök bulma, ikinci derece denklem çözücü, matris determinant hesaplama, SI birim dönüştürücü, çevrimdışı PWA, BozkırEdu"
+    />
+    <meta name="author" content="Deniz Çınar Güven" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://grafik.bozkiredu.org/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="BozkırEdu Grafik" />
+    <meta
+      property="og:title"
+      content="BozkırEdu Grafik — Bilimsel Grafik Çizici ve Denklem Stüdyosu"
+    />
+    <meta
+      property="og:description"
+      content="Ücretsiz, reklamsız ve çevrimdışı Türkçe bilimsel grafik çizici: çoklu fonksiyonlar, canlı parametre sürgüleri, türev eğrisi, kök/kesişim bulma, denklem ve matris çözücü, SI birim dönüştürücü."
+    />
+    <meta property="og:url" content="https://grafik.bozkiredu.org/" />
+    <meta property="og:image" content="https://grafik.bozkiredu.org/brand/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="BozkırEdu Grafik bilimsel fonksiyon çizici ve denklem stüdyosu arayüzü"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="BozkırEdu Grafik — Bilimsel Grafik Çizici ve Denklem Stüdyosu"
+    />
+    <meta
+      name="twitter:description"
+      content="Ücretsiz, reklamsız, sunucusuz ve çevrimdışı Türkçe bilimsel grafik çizici, denklem/matris çözücü ve SI birim dönüştürücü."
+    />
+    <meta name="twitter:image" content="https://grafik.bozkiredu.org/brand/og-cover.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "BozkırEdu Grafik",
+            "alternateName": "BozkırEdu Bilimsel Grafik Çizici ve Denklem Stüdyosu",
+            "url": "https://grafik.bozkiredu.org/",
+            "description": "Ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA Türkçe bilimsel grafik çizici, ikinci derece denklem çözücü, 2x2 ve 3x3 matris çözücü ile fizik-kimya SI birim dönüştürücü.",
+            "inLanguage": "tr",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Deniz Çınar Güven"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "BozkırAI / BozkırEdu",
+              "url": "https://bozkiredu.org/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TRY"
+            },
+            "featureList": [
+              "Çoklu fonksiyon çizici (polinom, trigonometrik, logaritmik, üstel, mutlak değer)",
+              "Etkileşimli yakınlaştırma, sürükleme ve koordinat izleyici",
+              "Türev eğrisi, kök ve kesişim noktası bulma, canlı a/b/c sürgüleri",
+              "Adım adım ikinci derece denklem ve 2x2 / 3x3 matris çözücü",
+              "Fizik ve kimya SI birim dönüştürücü",
+              "SVG ve PNG grafik dışa aktarma, IndexedDB/localStorage kayıt ve JSON yedekleme",
+              "İsteğe bağlı ücretsiz OpenRouter BYOK açıklama stüdyosu"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "BozkırEdu Grafik internet bağlantısı veya API anahtarı olmadan çalışır mı?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. Tüm grafik çizimi, güvenli yerel matematik ayrıştırıcı, türev/kök/kesişim analizi, ikinci derece denklem ve matris çözücü ile SI birim dönüştürücü yüzde yüz çevrimdışı ve API anahtarsız çalışır."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Verilerim ve OpenRouter API anahtarım herhangi bir sunucuya gönderilir mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır. Uygulama tamamen sunucusuzdur. Kaydedilen çalışmalar tarayıcınızın IndexedDB ve localStorage deposunda kalır. İsteğe bağlı OpenRouter API anahtarı yalnızca tarayıcıda saklanır ve yalnızca siz açıklama istediğinizde doğrudan OpenRouter API'sine gönderilir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Grafikleri ödev veya sunum için nasıl indirebilirim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Grafik araç çubuğundaki SVG veya PNG indirme düğmeleriyle yüksek çözünürlüklü PNG ya da vektörel SVG çıktısı alabilir, tüm çalışmanızı .json dosyası olarak yedekleyebilirsiniz."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="boot-curtain" role="status" aria-label="BozkırEdu Grafik yükleniyor">
+      <div class="boot-brand">
+        <span><span class="boot-light">Bozkır</span><span class="boot-emph">Edu</span></span>
+        <span class="boot-tag">Grafik</span>
+      </div>
+      <div class="boot-bar" aria-hidden="true"></div>
+    </div>
+
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <div id="app"></div>
+
+    <noscript>
+      <main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6">
+        <h1>BozkırEdu Grafik — Bilimsel Grafik Çizici ve Denklem Stüdyosu</h1>
+        <p>
+          BozkırEdu Grafik, öğrenciler ve öğretmenler için ücretsiz, reklamsız, sunucusuz ve
+          çevrimdışı çalışan Türkçe bilimsel grafik çizici ve denklem stüdyosudur.
+        </p>
+        <h2>Özellikler</h2>
+        <ul>
+          <li>Çoklu fonksiyon çizici: polinom, trigonometrik, logaritmik, üstel ve mutlak değer ifadeleri</li>
+          <li>Türev eğrisi, kök ve kesişim noktası bulma, canlı a, b, c parametre sürgüleri</li>
+          <li>Adım adım ikinci derece denklem, 2x2 ve 3x3 matris determinant/sistem çözücü</li>
+          <li>Fizik ve kimya SI birim dönüştürücü, SVG/PNG dışa aktarma ve JSON yedekleme</li>
+        </ul>
+        <p>Etkileşimli grafik stüdyosunu kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

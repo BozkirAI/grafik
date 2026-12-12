@@ -1,0 +1,33 @@
+{
+  "name": "bozkiredu-grafik",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BozkırEdu Grafik — Ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA Türkçe bilimsel grafik çizici ve denklem stüdyosu.",
+  "author": "Deniz Çınar Güven (BozkırAI / BozkırEdu)",
+  "license": "MIT",
+  "homepage": "https://grafik.bozkiredu.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BozkirAI/grafik"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "check:budget": "node scripts/check-budget.mjs",
+    "verify:e2e": "node scripts/verify-playwright.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

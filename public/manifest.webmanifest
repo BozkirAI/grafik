@@ -1,0 +1,32 @@
+{
+  "name": "BozkırEdu Grafik — Bilimsel Grafik Çizici ve Denklem Stüdyosu",
+  "short_name": "BozkırEdu Grafik",
+  "description": "Ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA Türkçe bilimsel grafik çizici, ikinci derece denklem ve matris çözücü ile SI birim dönüştürücü.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "lang": "tr",
+  "categories": ["education", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
